@@ -1,0 +1,446 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: #f5f7fa;
+  color: #222;
+}
+
+header {
+  background-color: #1e3a5f;
+  color: white;
+  padding: 1.5rem 2rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+section {
+  background-color: white;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+  margin-bottom: 1rem;
+  color: #1e3a5f;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #3b82f6;
+  margin-bottom: 1rem;
+}
+
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.project-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #f9fafb;
+}
+
+.project-card h3 {
+  margin: 1rem 0 0.5rem;
+  color: #1e3a5f;
+}
+
+.project-card p {
+  color: #555;
+}
+
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 6px;
+  background-color: #f5f7fa;
+}
+
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+#contact-form button {
+  background-color: #1e3a5f;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+footer {
+  text-align: center;
+  background-color: #1e3a5f;
+  color: white;
+  padding: 1.5rem;
+}
+
+/* Project Search */
+.project-search {
+  margin-bottom: 1.5rem;
+}
+
+.project-search label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.project-search input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.project-search input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+#no-projects-message {
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+/* Theme toggle button */
+#theme-toggle {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#theme-toggle:hover {
+  background-color: #1d4ed8;
+}
+
+/* Dark mode */
+body.dark-mode {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+body.dark-mode header,
+body.dark-mode footer {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+body.dark-mode section,
+body.dark-mode .project-card {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+  background-color: #374151;
+  color: #ffffff;
+  border-color: #6b7280;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #d1d5db;
+}
+
+body.dark-mode section h2,
+body.dark-mode .project-card h3 {
+  color: #93c5fd;
+}
+
+body.dark-mode .project-card p,
+body.dark-mode .form-group label,
+body.dark-mode #no-projects-message {
+  color: #e5e7eb;
+}
+
+
+/* Contact form feedback*/
+
+#form-feedback {
+  margin-top: 1rem;
+  padding: 0;
+  border-radius: 6px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#form-feedback.feedback-success,
+#form-feedback.feedback-error {
+  padding: 0.75rem;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feedback-success {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.feedback-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .projects-container {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  section {
+    padding: 1.5rem;
+  }
+}
+
+
+/* GitHub Repositories */
+#github-repos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.github-repo-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1.5rem;
+  background-color: #f9fafb;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.github-repo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.github-repo-card h3 {
+  color: #1e3a5f;
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.github-repo-card p {
+  color: #555;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.github-repo-card a {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.6rem 1rem;
+  background-color: #1e3a5f;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.github-repo-card a:hover {
+  background-color: #2563eb;
+}
+
+/* GitHub Cards — Dark Mode */
+body.dark-mode .github-repo-card {
+  background-color: #1f2937;
+  border-color: #4b5563;
+}
+
+body.dark-mode .github-repo-card h3 {
+  color: #93c5fd;
+}
+
+body.dark-mode .github-repo-card p {
+  color: #e5e7eb;
+}
+
+body.dark-mode .github-repo-card a {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* Responsive GitHub Cards */
+@media (max-width: 768px) {
+  #github-repos {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Project Filter and Sort Controls */
+.project-controls {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 180px;
+}
+
+.control-group label {
+  font-weight: bold;
+  color: #333;
+}
+
+.control-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #222;
+  font: inherit;
+  cursor: pointer;
+}
+
+.control-group select:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Dark Mode */
+body.dark-mode .control-group label {
+  color: #e5e7eb;
+}
+
+body.dark-mode .control-group select {
+  background-color: #374151;
+  color: white;
+  border-color: #6b7280;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .project-controls {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+
+/* Consistent Button Styling */
+
+/* Contact Form Button */
+#contact-form button {
+  background-color: #2563eb;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+#contact-form button:hover {
+  background-color: #1d4ed8;
+}
+
+/* GitHub Buttons */
+.github-repo-card a,
+body.dark-mode .github-repo-card a {
+  background-color: #2563eb;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.github-repo-card a:hover,
+body.dark-mode .github-repo-card a:hover {
+  background-color: #1d4ed8;
+}
