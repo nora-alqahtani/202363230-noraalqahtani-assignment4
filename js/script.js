@@ -236,3 +236,58 @@ async function fetchGitHubRepos() {
 }
 
 fetchGitHubRepos();
+
+// Project details data
+const projectDetails = {
+  parking: {
+    title: "KFUPM Parking Reservation System",
+    description: "A prototype designed to simplify parking reservations on campus.",
+    technologies: "UI/UX Design, Prototyping",
+    contribution: "Contributed to designing the user interface and reservation workflow."
+  },
+
+  filesystem: {
+    title: "In-Memory File System Simulator",
+    description: "A simulator that manages files and directories in memory.",
+    technologies: "Java, OOP, Data Structures",
+    contribution: "Implemented file management functionality using programming concepts."
+  },
+
+  fayidh: {
+    title: "Fayidh",
+    description: "A marketplace connecting businesses to exchange surplus materials and reduce waste.",
+    technologies: "HTML, CSS, JavaScript, Node.js, Express, MongoDB",
+    contribution: "Responsible for developing seller functionality, including material listings and purchase request management."
+  }
+};
+
+// Interactive Project Explorer
+const projectModal = document.getElementById("project-modal");
+
+document.querySelectorAll(".details-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const project = projectDetails[button.dataset.project];
+
+    if (!project) return;
+
+    document.getElementById("modal-title").textContent =
+      project.title;
+
+    document.getElementById("modal-description").textContent =
+      project.description;
+
+    document.getElementById("modal-technologies").textContent =
+      project.technologies;
+
+    document.getElementById("modal-contribution").textContent =
+      project.contribution;
+
+    projectModal.showModal();
+  });
+});
+
+// Close the modal
+document.getElementById("close-modal")
+  .addEventListener("click", () => {
+    projectModal.close();
+  });
