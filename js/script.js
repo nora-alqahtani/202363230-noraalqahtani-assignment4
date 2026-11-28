@@ -152,6 +152,8 @@ themeToggle.addEventListener("click", function () {
 const githubRepos = document.getElementById("github-repos");
 
 async function fetchGitHubRepos() {
+  githubRepos.textContent = "Loading GitHub repositories...";
+
   try {
     const response = await fetch(
       "https://api.github.com/users/nora-alqahtani/repos?sort=updated&per_page=6"
@@ -163,24 +165,28 @@ async function fetchGitHubRepos() {
 
     const repos = await response.json();
 
-    // Hide the old Fayidh repository
-    const filteredRepos = repos.filter(
-      (repo) => repo.name.toLowerCase() !== "fayidh"
+    const displayRepos = repos.filter(
+      repo =>
+        repo.name.toLowerCase() !== "fayidh" &&
+        repo.name.toLowerCase() !== "202363230-noraalqahtani-assignment3"
     );
 
-    // Fetch the final Fayidh team repository
-    const teamResponse = await fetch(
-      "https://api.github.com/repos/lluja1n/Phase4-Fayidh"
-    );
+    // Fetch the team repository separately
+    try {
+      const teamResponse = await fetch(
+        "https://api.github.com/repos/lluja1n/Phase4-Fayidh"
+      );
 
-    if (!teamResponse.ok) {
-      throw new Error("Failed to fetch Fayidh team repository");
+      if (!teamResponse.ok) {
+        throw new Error("Failed to fetch Fayidh");
+      }
+
+      const fayidhRepo = await teamResponse.json();
+      displayRepos.unshift(fayidhRepo);
+
+    } catch (error) {
+      console.warn("Fayidh repository unavailable:", error);
     }
-
-    const fayidhRepo = await teamResponse.json();
-
-    // Include the final Fayidh project
-    const displayRepos = [fayidhRepo, ...filteredRepos];
 
     githubRepos.innerHTML = "";
 
@@ -189,7 +195,21 @@ async function fetchGitHubRepos() {
       return;
     }
 
-    displayRepos.forEach(function (repo) {
+    const customDescriptions = {
+      "Phase4-Fayidh":
+        "A web-based marketplace for selling and donating surplus materials and equipment.",
+
+      "202363230-noraalqahtani-assignment4":
+        "My final personal portfolio with interactive features and an improved design.",
+
+      "recipe-book":
+        "A recipe book project for exploring and organizing recipes.",
+
+      "proj":
+        "A web development project created to practice programming and website design."
+    };
+
+    displayRepos.forEach(repo => {
       const card = document.createElement("div");
       card.className = "github-repo-card";
 
@@ -197,26 +217,10 @@ async function fetchGitHubRepos() {
       title.textContent = repo.name;
 
       const description = document.createElement("p");
-
-      const customDescriptions = {
-        "Phase4-Fayidh":
-          "A web-based marketplace for selling and donating surplus materials and equipment.",
-
-        "202363230-noraalqahtani-assignment3":
-          "A personal portfolio website showcasing my projects, skills, and web development experience.",
-
-        "recipe-book":
-          "A recipe book project for exploring and organizing recipes.",
-
-        "proj":
-          "A web development project created to practice programming and website design."
-      };
-
       description.textContent =
         customDescriptions[repo.name] ||
         repo.description ||
         "No description available.";
-
 
       const link = document.createElement("a");
       link.href = repo.html_url;
@@ -229,8 +233,21 @@ async function fetchGitHubRepos() {
     });
 
   } catch (error) {
-    githubRepos.textContent =
-      "Unable to load GitHub repositories. Please try again later.";
+    githubRepos.innerHTML = `
+  <p class="github-error">
+    Unable to load GitHub repositories.
+    Please check your connection and try again.
+  </p>
+`;
+
+    const retryButton = document.createElement("button");
+    retryButton.type = "button";
+    retryButton.textContent = "Try Again";
+    retryButton.className = "retry-btn";
+
+    retryButton.addEventListener("click", fetchGitHubRepos);
+    githubRepos.appendChild(retryButton);
+
     console.error("GitHub API error:", error);
   }
 }
