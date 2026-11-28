@@ -48,11 +48,19 @@ contactForm.addEventListener("submit", function (event) {
     return;
   }
 
-  formFeedback.textContent =
-    `Thank you, ${name}! Your message was validated successfully.`;
-  formFeedback.className = "feedback-success";
+  const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
 
-  contactForm.reset();
+  const body = encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+  );
+
+  window.location.href =
+    `mailto:s202363230@kfupm.edu.sa?subject=${subject}&body=${body}`;
+
+  formFeedback.textContent =
+    "Your message is ready. Please send it from your email application.";
+
+  formFeedback.className = "feedback-success";
 });
 
 // Project Search, Filter, and Sort
