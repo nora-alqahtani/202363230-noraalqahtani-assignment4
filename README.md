@@ -80,6 +80,8 @@ My role focuses on developing seller functionality, including managing material 
 │   └── technical-documentation.md
 ├── js/
 │   └── script.js
+├── presentation/
+│   └── demo-video.mp4
 ├── .gitignore
 ├── index.html
 └── README.md
